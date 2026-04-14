@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tao moi tour du lich</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        .row { margin-bottom: 12px; }
+        .error { color: #d93025; font-size: 0.9rem; }
+        .success { color: #188038; margin-bottom: 12px; }
+        label { display: inline-block; width: 140px; }
+        input { width: 260px; padding: 6px; }
+        button { padding: 8px 14px; }
+    </style>
+</head>
+<body>
+<h2>Tao moi tour du lich</h2>
+
+<div th:if="${successMessage}" class="success" th:text="${successMessage}"></div>
+
+<form th:action="@{/tours/create}" th:object="${tourDto}" method="post">
+    <div class="row">
+        <label for="tourCode">Ma tour</label>
+        <input id="tourCode" type="text" th:field="*{tourCode}" placeholder="VN_12345"/>
+        <div class="error" th:if="${#fields.hasErrors('tourCode')}" th:errors="*{tourCode}"></div>
+    </div>
+
+    <div class="row">
+        <label for="adultPrice">Gia nguoi lon</label>
+        <input id="adultPrice" type="number" step="0.01" th:field="*{adultPrice}"/>
+        <div class="error" th:if="${#fields.hasErrors('adultPrice')}" th:errors="*{adultPrice}"></div>
+    </div>
+
+    <div class="row">
+        <label for="childPrice">Gia tre em</label>
+        <input id="childPrice" type="number" step="0.01" th:field="*{childPrice}"/>
+        <div class="error" th:if="${#fields.hasErrors('childPrice')}" th:errors="*{childPrice}"></div>
+    </div>
+
+    <div class="row">
+        <label for="startDate">Ngay khoi hanh</label>
+        <input id="startDate" type="date" th:field="*{startDate}"/>
+        <div class="error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></div>
+    </div>
+
+    <div class="row">
+        <label for="endDate">Ngay ket thuc</label>
+        <input id="endDate" type="date" th:field="*{endDate}"/>
+        <div class="error" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></div>
+    </div>
+
+    <button type="submit">Tao tour</button>
+</form>
+</body>
+</html>
+
